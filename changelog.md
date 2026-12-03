@@ -5,11 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
+
+## [1.7.0] - 2026-12-02
+
+### Changed
+
+- Refresh the CSpell dictionary with December 2026 Wiktionary data, adding 3,446 entries and removing 183 for a total of 939,862.
+
+### Documentation
+
+- Add a changelog covering past releases and link to it from the README.
+- Update the README's contributing section to document the current tooling and simplify the guidance for unsolicited pull requests.
+- Correct the generated README's dictionary update date when the word list has uncommitted changes.
 
 ### Maintenance
 
 - Fetch full Git history in CI and dependency-update workflows so README generation calculates the dictionary update date correctly.
+- Generate changelog entries with chagent 0.9 during `pnpm release`, upgrade the GitHub release-notes action to v3, and exempt chagent 0.9 from pnpm's minimum release age.
+- Refresh development dependencies and GitHub Actions, including CSpell tools 10.6, shared-config 8.15, and pnpm 12.25.1. Use shared CSpell and Knip defaults for changelog tooling and exclude the changelog from ESLint checks.
 
 ## [1.6.1] - 2026-11-01
 
@@ -175,7 +189,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Establish dictionary generation and compilation, smoke tests, linting, and automated release and repository metadata workflows.
 
-[Unreleased]: https://github.com/kitschpatrol/dict-en-wiktionary/compare/v1.6.1...HEAD
 [1.0.0]: https://github.com/kitschpatrol/dict-en-wiktionary/releases/tag/v1.0.0
 [1.0.1]: https://github.com/kitschpatrol/dict-en-wiktionary/compare/v1.0.0...v1.0.1
 [1.0.2]: https://github.com/kitschpatrol/dict-en-wiktionary/compare/v1.0.1...v1.0.2
@@ -189,3 +202,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [1.5.0]: https://github.com/kitschpatrol/dict-en-wiktionary/compare/v1.4.0...v1.5.0
 [1.6.0]: https://github.com/kitschpatrol/dict-en-wiktionary/compare/v1.5.0...v1.6.0
 [1.6.1]: https://github.com/kitschpatrol/dict-en-wiktionary/compare/v1.6.0...v1.6.1
+[1.7.0]: https://github.com/kitschpatrol/dict-en-wiktionary/compare/v1.6.1...v1.7.0
