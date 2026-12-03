@@ -1,9 +1,18 @@
 import { mdatConfig } from '@kitschpatrol/mdat-config'
 import { execFileSync } from 'node:child_process'
-import { open } from 'node:fs/promises'
+import { open, stat } from 'node:fs/promises'
 
-function getGitLastModified(filePath: string): Date {
-	const stdout = execFileSync('git', ['log', '-1', '--format=%ci', '--', filePath], {
+async function getLastModified(filePath: string): Promise<Date> {
+	const changes = execFileSync('git', ['diff', '--name-only', 'HEAD', '--', filePath], {
+		encoding: 'utf8',
+	})
+
+	if (changes.length > 0) {
+		const { mtime } = await stat(filePath)
+		return mtime
+	}
+
+	const stdout = execFileSync('git', ['log', '-1', '--format=%cI', '--', filePath], {
 		encoding: 'utf8',
 	})
 
@@ -31,8 +40,8 @@ async function countLines(filePath: string): Promise<number> {
 }
 
 export default mdatConfig({
-	'update-date'() {
-		const updateDate = getGitLastModified('./src/en-wiktionary.txt')
+	async 'update-date'() {
+		const updateDate = await getLastModified('./src/en-wiktionary.txt')
 		return updateDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
 	},
 	async 'word-count'() {

@@ -1,2 +1,2 @@
-a0b90d37ccec61f50f846b0690748c01e7a8ed71  dict/en-wiktionary.trie
-ffb632a2ed36c49ff10f4ff8be689e8606fc883e  src/en-wiktionary.txt
+fbd727c8c05ec5edb7951667242585462a49e65e  dict/en-wiktionary.trie
+3a5422c40622649ac17dadf62b426ad82e58a810  src/en-wiktionary.txt
