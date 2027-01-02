@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
 
+## [1.7.1] - 2027-01-01
+
+### Maintenance
+
+- Refresh development dependencies and GitHub Actions, including CSpell tools 10.7, chagent 0.11, shared-config 8.16, and pnpm 12.31.0. The compiled dictionary and CSpell configuration remain unchanged.
+- Migrate the ESLint 10 exception for `eslint-plugin-jsx-a11y` to pnpm's `:peer` override syntax, remove the obsolete chagent release-age exemption and `unrs-resolver` build approval, and use the shared ESLint defaults to ignore the changelog.
+- Use `git merge-base --is-ancestor` to verify that the default branch contains the tagged commit before creating a GitHub release.
+- Update the MIT license copyright year to 2027.
+
 ## [1.7.0] - 2026-12-02
 
 ### Changed
@@ -203,3 +212,4 @@ Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschp
 [1.6.0]: https://github.com/kitschpatrol/dict-en-wiktionary/compare/v1.5.0...v1.6.0
 [1.6.1]: https://github.com/kitschpatrol/dict-en-wiktionary/compare/v1.6.0...v1.6.1
 [1.7.0]: https://github.com/kitschpatrol/dict-en-wiktionary/compare/v1.6.1...v1.7.0
+[1.7.1]: https://github.com/kitschpatrol/dict-en-wiktionary/compare/v1.7.0...v1.7.1
