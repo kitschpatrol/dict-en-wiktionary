@@ -14,7 +14,7 @@ const WORD_VALIDATION_REGEX = /^(?!.*[ʽǃ])[\p{L}\p{Pd}'`’]+$/v
 /**
  * Returns true if a Wiktionary entry qualifies for inclusion in the dictionary.
  */
-export function isValid(entry: Entry, options?: Partial<ValidationOptions>): boolean {
+export function isValid(entry: Entry, options: Partial<ValidationOptions> = {}): boolean {
 	// No validation by default
 	const {
 		excludedCategories = [],
@@ -23,7 +23,7 @@ export function isValid(entry: Entry, options?: Partial<ValidationOptions>): boo
 		excludedWords = [],
 		limitCharacters = false,
 		minLength = 0,
-	} = options ?? {}
+	} = options
 
 	return (
 		// Length of the word is greater than the minimum length
